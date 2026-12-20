@@ -22,11 +22,15 @@ def verify(line):
         raise ValueError("entry must end with punctuation")
     if "goldfish" not in line and "Monday" not in line:
         raise ValueError("entry must mention the goldfish or Monday")
+    if not line.strip():
+        raise ValueError("entry must not be only whitespace")
     return True
 
 
 def main():
     verify(LINE)
+    assert 1 <= len(LINE) <= MAX_CHARS, f"gate is 1-{MAX_CHARS} chars, got {len(LINE)}"
+    assert LINE.strip() == LINE, "no padding around the excuse"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
